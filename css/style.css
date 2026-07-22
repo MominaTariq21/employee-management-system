@@ -1,0 +1,488 @@
+/* ==========================================================================
+   DESIGN TOKENS - "Midnight & Gold" theme
+   Palette: deep navy header + warm gold accent, light neutral body
+   Type: Sora (display) + Inter (body / data)
+   ========================================================================== */
+:root {
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+  --border: #e4e6eb;
+  --text-primary: #1a2233;
+  --text-secondary: #5a6478;
+
+  --navy: #111827;
+  --navy-deep: #0b0e17;
+  --navy-chip: #1f2937;
+
+  --gold: #d4a62c;
+  --gold-dark: #b8901f;
+  --gold-soft: #fbf1da;
+
+  --danger: #d9534f;
+  --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+  --shadow-lg: 0 12px 30px rgba(17, 24, 39, 0.14);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0d111b;
+  --surface: #161d2b;
+  --border: #262f42;
+  --text-primary: #e8ebf1;
+  --text-secondary: #9aa5ba;
+  --navy: #0b0e17;
+  --navy-deep: #05070c;
+  --navy-chip: #1a2233;
+  --gold: #e6bc4e;
+  --gold-dark: #d4a62c;
+  --gold-soft: #2b2413;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.app-header {
+  background: var(--navy);
+  padding: 18px 0;
+  box-shadow: var(--shadow-lg);
+  border-bottom: 3px solid var(--gold);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.app-subtitle {
+  font-size: 0.8rem;
+  color: #9aa5ba;
+}
+
+/* Gold stat chips in header */
+.stat-chip {
+  background: var(--navy-chip);
+  border-radius: 10px;
+  padding: 6px 16px;
+  text-align: center;
+  min-width: 84px;
+}
+
+.stat-chip-value {
+  display: block;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--gold);
+  line-height: 1.3;
+}
+
+.stat-chip-label {
+  display: block;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9aa5ba;
+}
+
+.btn-theme-toggle {
+  background: var(--navy-chip);
+  color: var(--gold);
+  border: none;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+  background: #2a3444;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   PANEL CARDS (form + table containers)
+   ========================================================================== */
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  height: 100%;
+}
+
+.panel-title {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.panel-title i {
+  color: var(--gold-dark);
+}
+
+.new-badge {
+  background: #085041;
+  color: #e1f5ee;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   FORM ELEMENTS
+   ========================================================================== */
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: var(--surface);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+  color: var(--text-primary);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--danger);
+}
+
+.salary-input-group {
+  position: relative;
+}
+
+.salary-prefix {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.salary-input-group .form-control {
+  padding-left: 28px;
+}
+
+.btn-primary-brand {
+  background: var(--navy);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary-brand:hover {
+  background: var(--navy-deep);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-primary-brand i {
+  color: var(--gold);
+}
+
+.btn-outline-reset {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-outline-reset:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-outline-export {
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-dark);
+  background: transparent;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-outline-export:hover {
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   SEARCH BOX
+   ========================================================================== */
+.search-wrap {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+
+.search-input {
+  padding-left: 40px !important;
+}
+
+.filter-select {
+  max-width: 170px;
+}
+
+/* ==========================================================================
+   TABLE
+   ========================================================================== */
+.employee-table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.employee-table thead th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border);
+  font-weight: 700;
+  padding-bottom: 10px;
+}
+
+.employee-table tbody td {
+  border-color: var(--border);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.employee-table tbody tr:hover {
+  background-color: var(--gold-soft);
+}
+
+.emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.emp-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.emp-name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.emp-email {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-family: 'Sora', sans-serif;
+}
+
+.salary-cell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Department color system: avatar = solid fill, badge = soft tint */
+.avatar-Engineering { background: #1d9e75; }
+.avatar-HumanResources { background: #d4537e; }
+.avatar-Sales { background: #ba7517; }
+.avatar-Marketing { background: #7f77dd; }
+.avatar-Finance { background: #378add; }
+.avatar-Operations { background: #d85a30; }
+
+.dept-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dept-Engineering { background: #e1f5ee; color: #085041; }
+.dept-HumanResources { background: #fbeaf0; color: #72243e; }
+.dept-Sales { background: #faeeda; color: #633806; }
+.dept-Marketing { background: #eeedfe; color: #3c3489; }
+.dept-Finance { background: #e6f1fb; color: #0c447c; }
+.dept-Operations { background: #faece7; color: #712b13; }
+
+[data-theme="dark"] .dept-Engineering { background: #085041; color: #9fe1cb; }
+[data-theme="dark"] .dept-HumanResources { background: #72243e; color: #f4c0d1; }
+[data-theme="dark"] .dept-Sales { background: #633806; color: #fac775; }
+[data-theme="dark"] .dept-Marketing { background: #3c3489; color: #cecbf6; }
+[data-theme="dark"] .dept-Finance { background: #0c447c; color: #b5d4f4; }
+[data-theme="dark"] .dept-Operations { background: #712b13; color: #f5c4b3; }
+
+.action-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: background 0.15s ease;
+}
+
+.action-btn.edit-btn { color: var(--gold-dark); }
+.action-btn.edit-btn:hover { background: var(--gold-soft); }
+
+.action-btn.delete-btn { color: var(--danger); }
+.action-btn.delete-btn:hover { background: rgba(217, 83, 79, 0.12); }
+
+/* ==========================================================================
+   EMPTY STATES
+   ========================================================================== */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state i {
+  font-size: 2.2rem;
+  color: var(--border);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-state span {
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   MODAL
+   ========================================================================== */
+.modal-content {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   TOAST
+   ========================================================================== */
+.toast {
+  background: var(--navy-deep);
+  color: #fff;
+  border-radius: 10px;
+}
+
+.toast.text-bg-success { background: #085041 !important; }
+.toast.text-bg-danger { background: #712b13 !important; }
+
+/* ==========================================================================
+   RESPONSIVE TWEAKS
+   ========================================================================== */
+@media (max-width: 767px) {
+  .app-title { font-size: 1.05rem; }
+  .app-subtitle { font-size: 0.72rem; }
+  .stat-chip { min-width: 66px; padding: 5px 10px; }
+  .stat-chip-value { font-size: 0.9rem; }
+  .stat-chip-label { font-size: 0.55rem; }
+  .filter-select { max-width: 140px; }
+}
+
+/* Accessibility: visible focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
